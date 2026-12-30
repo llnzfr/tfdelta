@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: "24.x"
+          - os: ubuntu-latest
+            node: "26.x"
+          - os: windows-latest
+            node: "26.x"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck and test
+        run: npm test
+      - name: CLI smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          node bin/tfdelta.ts --version
+          set +e
+          node bin/tfdelta.ts scan examples/plan.json --format json --out tfdelta-smoke.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+          grep -q '"watermark": "llnzfr"' tfdelta-smoke.json
+          grep -q '"total": 10' tfdelta-smoke.json
+          grep -q '"critical": 4' tfdelta-smoke.json
+          if grep -q 'canary-do-not-print' tfdelta-smoke.json; then
+            echo "raw plan value leaked in report" >&2
+            exit 1
+          fi
+          node bin/tfdelta.ts scan examples/plan.json --format sarif --out tfdelta-smoke.sarif --fail-on none
+          test "$(node bin/tfdelta.ts rules --json | grep -c '"id"')" -eq 11
+          rm -f tfdelta-smoke.json tfdelta-smoke.sarif

@@ -1,0 +1,48 @@
+name: tfdelta
+description: Offline reviewer for terraform show -json plans with 11 stateful-safety rules, redacted evidence, SARIF output and CI exit codes.
+inputs:
+  plan:
+    description: Path to the plan JSON file produced by terraform show -json, relative to the workspace.
+    required: false
+    default: tfplan.json
+  format:
+    description: Report format (sarif, json or text).
+    required: false
+    default: sarif
+  output:
+    description: Path for the report file.
+    required: false
+    default: tfdelta.sarif
+  fail-on:
+    description: Lowest severity that exits 1 (low, medium, high, critical or none).
+    required: false
+    default: high
+  exclude:
+    description: Extra newline-separated resource address globs to ignore.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "26"
+    - name: Scan plan
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(scan "${{ inputs.plan }}" --format "${{ inputs.format }}" --out "${{ inputs.output }}" --fail-on "${{ inputs.fail-on }}")
+        while IFS= read -r pattern; do
+          if [ -n "$pattern" ]; then
+            args+=(--exclude "$pattern")
+          fi
+        done <<< "${{ inputs.exclude }}"
+        node "${{ github.action_path }}/bin/tfdelta.ts" "${args[@]}"
+    - name: Job summary
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "${{ inputs.output }}" ] && [ "${{ inputs.format }}" = "text" ]; then
+          cat "${{ inputs.output }}" >> "$GITHUB_STEP_SUMMARY"
+        fi

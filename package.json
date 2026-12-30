@@ -1,0 +1,42 @@
+{
+  "name": "tfdelta",
+  "version": "1.0.0",
+  "description": "Offline reviewer for terraform show -json plans: 11 stateful-safety rules, redacted evidence, stable fingerprints, text/JSON/SARIF reports and CI exit codes",
+  "type": "module",
+  "bin": {
+    "tfdelta": "./bin/tfdelta.ts"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && node --test",
+    "scan:example": "node bin/tfdelta.ts scan examples/plan.json"
+  },
+  "keywords": [
+    "terraform",
+    "terraform-plan",
+    "infrastructure-as-code",
+    "iac",
+    "policy",
+    "security",
+    "sarif",
+    "offline",
+    "cli",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "llnzfr",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

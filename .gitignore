@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+tfdelta-smoke.json
+tfdelta-smoke.sarif
+tfdelta.json
+tfdelta.sarif

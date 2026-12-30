@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="tfdelta banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171030"/>
+      <stop offset="1" stop-color="#1e1447"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <g transform="translate(1082,150)">
+    <path d="M0 -70 L78 62 H-78 Z" fill="#22174d" stroke="url(#accent)" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M0 -18 L32 38 H-32 Z" fill="#31227a" stroke="#c4b5fd" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="0" cy="20" r="5" fill="#f5d0fe"/>
+    <rect x="-74" y="66" width="56" height="16" rx="8" fill="#0f0b22" stroke="#a78bfa" stroke-width="4"/>
+    <rect x="-8" y="66" width="96" height="16" rx="8" fill="#0f0b22" stroke="#a78bfa" stroke-width="4"/>
+  </g>
+  <text x="72" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="700" fill="#f8fafc">tfdelta</text>
+  <text x="74" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#ede9fe">Terraform plan JSON reviewer — 11 stateful-safety rules, redacted evidence, SARIF output</text>
+  <rect x="74" y="202" width="270" height="6" rx="3" fill="url(#accent)"/>
+  <text x="74" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#c4b5fd">llnzfr  ·  v1.0.0  ·  Node 22.18+ / TypeScript  ·  MIT  ·  review the plan, not the secrets</text>
+</svg>
